@@ -1,0 +1,30 @@
+export default {
+  router: {
+    home: 'Home',
+    dashboard: 'Dashboard',
+    login: 'login',
+    masterdata: 'Masterdata',
+    about: 'About',
+    storage: 'Storage Locations',
+    audits: 'Audits',
+    userManagement: 'User Management',
+    materialCounting: 'Material Counting',
+    components: 'Component Preview',
+    locationMap: 'Location Map',
+    help: 'Help Center',
+    materials: 'Materials',
+    locations: 'Locations',
+    allAudits: 'All Audits',
+    newAudit: 'New Audit',
+    users: 'Users',
+    roles: 'Roles',
+    locationAccess: 'Location Access',
+    newInventoryCount: 'New Inventory Count',
+    employees: 'Employees',
+    schedule: 'Schedule',
+    bookings: 'Bookings',
+    clients: 'Clients',
+    services: 'Services',
+    notFound: 'Page Not Found'
+  }
+}

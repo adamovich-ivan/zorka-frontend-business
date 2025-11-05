@@ -1,11 +1,18 @@
-<script setup lang="ts"></script>
-
 <template>
-  <h1>You did it!</h1>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-  </p>
+  <component :is="layoutComponent">
+    <router-view />
+  </component>
 </template>
 
-<style scoped></style>
+<script setup lang="ts">
+import type { Component } from 'vue'
+import { computed } from 'vue'
+import { useRoute } from 'vue-router'
+
+const route = useRoute()
+
+const layoutComponent = computed<Component | string>(() => {
+  const layout = route.meta.layout as Component | undefined
+  return layout ?? 'div'
+})
+</script>

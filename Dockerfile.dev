@@ -1,0 +1,18 @@
+FROM node:24-alpine
+
+WORKDIR /app
+
+# Копируем package files для кеширования слоя с зависимостями
+COPY package*.json ./
+
+# Устанавливаем зависимости
+RUN npm install
+
+# Копируем исходники (в dev режиме будут монтироваться через volume)
+COPY . .
+
+# Expose Vite dev server port
+EXPOSE 5174
+
+# Запуск dev сервера с hot reload на порту 5174
+CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0", "--port", "5174"]
