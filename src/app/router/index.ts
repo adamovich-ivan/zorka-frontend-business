@@ -8,6 +8,14 @@ import { i18n } from '@/shared/i18n'
 import { useAuthStore } from '@/features/auth/model/store'
 
 const routes: RouteRecordRaw[] = [
+  // Public landing page
+  {
+    path: '/',
+    name: 'landing',
+    component: () => import('@/pages/LandingView.vue'),
+    meta: { layout: FullPageLayout, requiresAuth: false, title: 'Zorka CRM' }
+  },
+
   // Auth routes
   {
     path: '/login',
@@ -18,7 +26,7 @@ const routes: RouteRecordRaw[] = [
 
   // Main app routes
   {
-    path: '/',
+    path: '/dashboard',
     name: 'dashboard',
     component: () => import('@/pages/DashboardView.vue'),
     meta: { layout: SidebarLayout, requiresAuth: true, title: 'router.dashboard' }
@@ -70,11 +78,20 @@ const router = createRouter({
 
 // Navigation guards
 router.beforeEach((to, from, next) => {
-  // Update document title with i18n
+  // Update document title
   const defaultTitle = 'Zorka Business'
   const titleKey = to.meta?.title
-  const translatedTitle = titleKey ? i18n.global.t(titleKey as string) : defaultTitle
-  document.title = `${defaultTitle} | ${translatedTitle}`
+
+  if (titleKey && typeof titleKey === 'string' && !titleKey.startsWith('router.')) {
+    // Direct title (like for landing page)
+    document.title = titleKey
+  } else if (titleKey) {
+    // i18n title
+    const translatedTitle = i18n.global.t(titleKey as string)
+    document.title = `${defaultTitle} | ${translatedTitle}`
+  } else {
+    document.title = defaultTitle
+  }
 
   const authStore = useAuthStore()
   if (!authStore.isAuthenticated) {
@@ -86,6 +103,9 @@ router.beforeEach((to, from, next) => {
   if (requiresAuth && !authStore.isAuthenticated) {
     next({ name: 'login', query: { redirect: to.fullPath } })
   } else if (to.name === 'login' && authStore.isAuthenticated) {
+    next({ name: 'dashboard' })
+  } else if (to.name === 'landing' && authStore.isAuthenticated) {
+    // If user is authenticated and visits landing, redirect to dashboard
     next({ name: 'dashboard' })
   } else {
     next()
